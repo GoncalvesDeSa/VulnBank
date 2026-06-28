@@ -392,10 +392,10 @@ def login():
             print(f"Login attempt - Username: {username}")  # Debug print
             
             # SQL Injection vulnerability (intentionally vulnerable)
-            query = f"SELECT * FROM users WHERE username='{username}' AND password='{password}'"
+            query = "SELECT * FROM users WHERE username = %s AND password = %s"
             print(f"Debug - Login query: {query}")  # Debug print
-            
-            user = execute_query(query)
+
+            user = execute_query(query, (username, password))
             print(f"Debug - Query result: {user}")  # Debug print
             
             if user and len(user) > 0:
@@ -698,7 +698,7 @@ def upload_profile_picture_url(current_user):
 
         if not image_url:
             return jsonify({'status': 'error', 'message': 'image_url is required'}), 400
-        
+       
         p = urlparse(data.get('image_url'))
         if p.scheme != 'https' or not p.hostname:
             return jsonify({'status': 'error', 'message': 'image_url is an invalid url'}), 400
@@ -706,15 +706,14 @@ def upload_profile_picture_url(current_user):
         ip = ip_address(gethostbyname(p.hostname))
         if ip.is_private or ip.is_loopback:
             return jsonify({'status': 'error', 'message': 'image_url is an invalid url'}), 400
-
         # Vulnerabilities:
         # - No URL scheme/host allowlist (SSRF)
         # - SSL verification disabled
         # - Follows redirects
         # - No content-type or size validation
-        resp = requests.get(image_url, timeout=10, allow_redirects=False, verify=True)
+
         if resp.status_code >= 400:
-            return jsonify({'status': 'error', 'message': f'Failed to fetch URL: HTTP {resp.status_code}'}), 400
+            return jsonify({'status': 'error', 'message': f'Failed to fetch URL'}), 400
 
         # Derive filename from URL path (user-controlled)
         parsed = urlparse(image_url)
@@ -737,12 +736,13 @@ def upload_profile_picture_url(current_user):
         return jsonify({
             'status': 'success',
             'message': 'Profile picture imported from URL',
-            'file_path': os.path.join('static/uploads', filename),
-            'debug_info': {  # Information disclosure for learning
-                'fetched_url': image_url,
-                'http_status': resp.status_code,
-                'content_length': len(resp.content)
-            }
+            'file_path': os.path.join('static/uploads', filename)
+            #,
+            # 'debug_info': {
+            #     'fetched_url': image_url,
+            #     'http_status': resp.status_code,
+            #     'content_length': len(resp.content)
+            # }
         })
     except Exception as e:
         print(f"URL image import error: {str(e)}")
@@ -2501,4 +2501,4 @@ def ai_rate_limit_status():
 if __name__ == '__main__':
     init_db()
     # Vulnerability: Debug mode enabled in production
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=False)

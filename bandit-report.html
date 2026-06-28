@@ -1,0 +1,1175 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+    Bandit Report
+</title>
+
+<style>
+
+html * {
+    font-family: "Arial", sans-serif;
+}
+
+pre {
+    font-family: "Monaco", monospace;
+}
+
+.bordered-box {
+    border: 1px solid black;
+    padding-top:.5em;
+    padding-bottom:.5em;
+    padding-left:1em;
+}
+
+.metrics-box {
+    font-size: 1.1em;
+    line-height: 130%;
+}
+
+.metrics-title {
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-bottom: .25em;
+}
+
+.issue-description {
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+.candidate-issues {
+    margin-left: 2em;
+    border-left: solid 1px; LightGray;
+    padding-left: 5%;
+    margin-top: .2em;
+    margin-bottom: .2em;
+}
+
+.issue-block {
+    border: 1px solid LightGray;
+    padding-left: .5em;
+    padding-top: .5em;
+    padding-bottom: .5em;
+    margin-bottom: .5em;
+}
+
+.issue-sev-high {
+    background-color: Pink;
+}
+
+.issue-sev-medium {
+    background-color: NavajoWhite;
+}
+
+.issue-sev-low {
+    background-color: LightCyan;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="metrics">
+    <div class="metrics-box bordered-box">
+        <div class="metrics-title">
+            Metrics:<br>
+        </div>
+        Total lines of code: <span id="loc">3422</span><br>
+        Total lines skipped (#nosec): <span id="nosec">0</span>
+    </div>
+</div>
+
+
+
+
+<br>
+<div id="results">
+    
+<div id="issue-0">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>337<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+336	            # Build the SQL query dynamically
+337	            query = f&quot;&quot;&quot;
+338	                INSERT INTO users ({&#x27;, &#x27;.join(fields)})
+339	                VALUES ({&#x27;, &#x27;.join([&#x27;%s&#x27;] * len(fields))})
+340	                RETURNING id, username, account_number, balance, is_admin
+341	            &quot;&quot;&quot;
+342	            
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-1">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>395<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+394	            # SQL Injection vulnerability (intentionally vulnerable)
+395	            query = f&quot;SELECT * FROM users WHERE username=&#x27;{username}&#x27; AND password=&#x27;{password}&#x27;&quot;
+396	            print(f&quot;Debug - Login query: {query}&quot;)  # Debug print
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-2">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>506<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+505	        user = execute_query(
+506	            f&quot;SELECT username, balance FROM users WHERE account_number=&#x27;{account_number}&#x27;&quot;
+507	        )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-3">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>600<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+599	    try:
+600	        query = f&quot;&quot;&quot;
+601	            SELECT 
+602	                id,
+603	                from_account,
+604	                to_account,
+605	                amount,
+606	                timestamp,
+607	                transaction_type,
+608	                description
+609	            FROM transactions 
+610	            WHERE from_account=&#x27;{account_number}&#x27; OR to_account=&#x27;{account_number}&#x27;
+611	            ORDER BY timestamp DESC
+612	        &quot;&quot;&quot;
+613	        
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-4">
+<div class="issue-block issue-sev-high">
+    <b>request_with_no_cert_validation: </b> Call to requests with verify=False disabling SSL certificate checks, security issue.<br>
+    <b>Test ID:</b> B501<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/295.html" target="_blank">CWE-295</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>707<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b501_request_with_no_cert_validation.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b501_request_with_no_cert_validation.html</a><br>
+
+<div class="code">
+<pre>
+706	        # - No content-type or size validation
+707	        resp = requests.get(image_url, timeout=10, allow_redirects=True, verify=False)
+708	        if resp.status_code &gt;= 400:
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-5">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1147<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1146	        execute_query(
+1147	            f&quot;INSERT INTO users (username, password, account_number, is_admin) VALUES (&#x27;{username}&#x27;, &#x27;{password}&#x27;, &#x27;{account_number}&#x27;, true)&quot;,
+1148	            fetch=False
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-6">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1174<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1173	            user = execute_query(
+1174	                f&quot;SELECT id FROM users WHERE username=&#x27;{username}&#x27;&quot;
+1175	            )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-7">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1273<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1272	        user = execute_query(
+1273	            f&quot;SELECT id FROM users WHERE username=&#x27;{username}&#x27;&quot;
+1274	        )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-8">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1323<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1322	        user = execute_query(
+1323	            f&quot;SELECT id FROM users WHERE username=&#x27;{username}&#x27;&quot;
+1324	        )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-9">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1371<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1370	        user = execute_query(
+1371	            f&quot;SELECT id FROM users WHERE username=&#x27;{username}&#x27;&quot;
+1372	        )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-10">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1601<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1600	    # Vulnerability: SQL Injection
+1601	    query = f&quot;&quot;&quot;
+1602	        SELECT * FROM transactions 
+1603	        WHERE from_account=&#x27;{account_number}&#x27; OR to_account=&#x27;{account_number}&#x27;
+1604	        ORDER BY timestamp DESC
+1605	    &quot;&quot;&quot;
+1606	    
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-11">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1651<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1650	        # Create virtual card
+1651	        query = f&quot;&quot;&quot;
+1652	            INSERT INTO virtual_cards 
+1653	            (user_id, card_number, cvv, expiry_date, card_limit, card_type, currency)
+1654	            VALUES 
+1655	            ({current_user[&#x27;user_id&#x27;]}, &#x27;{card_number}&#x27;, &#x27;{cvv}&#x27;, &#x27;{expiry_date}&#x27;, {card_limit}, &#x27;{card_type}&#x27;, &#x27;{card_currency}&#x27;)
+1656	            RETURNING id
+1657	        &quot;&quot;&quot;
+1658	        
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-12">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1696<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1695	        # Vulnerability: No pagination
+1696	        query = f&quot;&quot;&quot;
+1697	            SELECT
+1698	                id,
+1699	                card_number,
+1700	                cvv,
+1701	                expiry_date,
+1702	                card_limit,
+1703	                current_balance,
+1704	                is_frozen,
+1705	                is_active,
+1706	                created_at,
+1707	                last_used_at,
+1708	                card_type,
+1709	                currency
+1710	            FROM virtual_cards 
+1711	            WHERE user_id = {current_user[&#x27;user_id&#x27;]}
+1712	        &quot;&quot;&quot;
+1713	        
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-13">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1748<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1747	        # Vulnerability: BOLA - no verification if card belongs to user
+1748	        query = f&quot;&quot;&quot;
+1749	            UPDATE virtual_cards 
+1750	            SET is_frozen = NOT is_frozen 
+1751	            WHERE id = {card_id}
+1752	            RETURNING is_frozen
+1753	        &quot;&quot;&quot;
+1754	        
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-14">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1780<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1779	        # Vulnerability: SQL Injection possible
+1780	        query = f&quot;&quot;&quot;
+1781	            SELECT ct.*, vc.card_number, vc.currency
+1782	            FROM card_transactions ct
+1783	            JOIN virtual_cards vc ON ct.card_id = vc.id
+1784	            WHERE ct.card_id = {card_id}
+1785	            ORDER BY ct.timestamp DESC
+1786	        &quot;&quot;&quot;
+1787	        
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-15">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>1839<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+1838	        # Vulnerability: BOLA - no verification if card belongs to user
+1839	        query = f&quot;&quot;&quot;
+1840	            UPDATE virtual_cards 
+1841	            SET {&#x27;, &#x27;.join(update_fields)}
+1842	            WHERE id = {card_id}
+1843	            RETURNING id, card_limit, current_balance, is_frozen, is_active, card_type, currency
+1844	        &quot;&quot;&quot;
+1845	        
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-16">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>2041<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+2040	        # Vulnerability: SQL injection possible
+2041	        query = f&quot;&quot;&quot;
+2042	            SELECT * FROM billers 
+2043	            WHERE category_id = {category_id} 
+2044	            AND is_active = TRUE
+2045	        &quot;&quot;&quot;
+2046	        billers = execute_query(query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-17">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>2078<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+2077	
+2078	        payer_query = f&quot;&quot;&quot;
+2079	            SELECT id, username, account_number, balance
+2080	            FROM users
+2081	            WHERE id = {current_user[&#x27;user_id&#x27;]}
+2082	        &quot;&quot;&quot;
+2083	        payer = execute_query(payer_query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-18">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>2085<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+2084	
+2085	        biller_query = f&quot;&quot;&quot;
+2086	            SELECT
+2087	                b.account_number,
+2088	                b.name,
+2089	                bc.name
+2090	            FROM billers b
+2091	            JOIN bill_categories bc ON b.category_id = bc.id
+2092	            WHERE b.id = {biller_id}
+2093	        &quot;&quot;&quot;
+2094	        biller = execute_query(biller_query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-19">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>2117<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+2116	            # Vulnerability: SQL injection possible
+2117	            card_query = f&quot;&quot;&quot;
+2118	                SELECT current_balance, card_limit, is_frozen 
+2119	                FROM virtual_cards 
+2120	                WHERE id = {card_id}
+2121	            &quot;&quot;&quot;
+2122	            card = execute_query(card_query)[0]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-20">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>2231<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+2230	        # Vulnerability: SQL injection possible
+2231	        query = f&quot;&quot;&quot;
+2232	            SELECT 
+2233	                bp.*,
+2234	                b.name as biller_name,
+2235	                bc.name as category_name,
+2236	                vc.card_number
+2237	            FROM bill_payments bp
+2238	            JOIN billers b ON bp.biller_id = b.id
+2239	            JOIN bill_categories bc ON b.category_id = bc.id
+2240	            LEFT JOIN virtual_cards vc ON bp.card_id = vc.id
+2241	            WHERE bp.user_id = {current_user[&#x27;user_id&#x27;]}
+2242	            ORDER BY bp.created_at DESC
+2243	        &quot;&quot;&quot;
+2244	        
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-21">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>2496<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+2495	    # Vulnerability: Debug mode enabled in production
+2496	    app.run(host=&#x27;0.0.0.0&#x27;, port=5000, debug=True)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-22">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_bind_all_interfaces: </b> Possible binding to all interfaces.<br>
+    <b>Test ID:</b> B104<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/605.html" target="_blank">CWE-605</a><br>
+    <b>File: </b><a href=".\app.py" target="_blank">.\app.py</a><br>
+    <b>Line number: </b>2496<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html</a><br>
+
+<div class="code">
+<pre>
+2495	    # Vulnerability: Debug mode enabled in production
+2496	    app.run(host=&#x27;0.0.0.0&#x27;, port=5000, debug=True)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-23">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\auth.py" target="_blank">.\auth.py</a><br>
+    <b>Line number: </b>120<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+119	        c = conn.cursor()
+120	        query = f&quot;SELECT * FROM users WHERE username=&#x27;{auth.get(&#x27;username&#x27;)}&#x27; AND password=&#x27;{auth.get(&#x27;password&#x27;)}&#x27;&quot;
+121	        c.execute(query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-24">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\auth.py" target="_blank">.\auth.py</a><br>
+    <b>Line number: </b>157<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+156	        c = conn.cursor()
+157	        c.execute(f&quot;SELECT username, balance FROM users WHERE account_number=&#x27;{account_number}&#x27;&quot;)
+158	        user = c.fetchone()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-25">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\auth.py" target="_blank">.\auth.py</a><br>
+    <b>Line number: </b>185<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+184	        # Vulnerability: Race condition in transfer
+185	        c.execute(f&quot;SELECT balance FROM users WHERE id={current_user[&#x27;user_id&#x27;]}&quot;)
+186	        balance = c.fetchone()[0]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-26">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\auth.py" target="_blank">.\auth.py</a><br>
+    <b>Line number: </b>190<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+189	            # Vulnerability: SQL injection possible in to_account
+190	            c.execute(f&quot;UPDATE users SET balance = balance - {amount} WHERE id={current_user[&#x27;user_id&#x27;]}&quot;)
+191	            c.execute(f&quot;UPDATE users SET balance = balance + {amount} WHERE account_number=&#x27;{to_account}&#x27;&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-27">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\auth.py" target="_blank">.\auth.py</a><br>
+    <b>Line number: </b>191<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+190	            c.execute(f&quot;UPDATE users SET balance = balance - {amount} WHERE id={current_user[&#x27;user_id&#x27;]}&quot;)
+191	            c.execute(f&quot;UPDATE users SET balance = balance + {amount} WHERE account_number=&#x27;{to_account}&#x27;&quot;)
+192	            conn.commit()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-28">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\auth.py" target="_blank">.\auth.py</a><br>
+    <b>Line number: </b>195<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+194	            # Vulnerability: Information disclosure
+195	            c.execute(f&quot;SELECT username, balance FROM users WHERE account_number=&#x27;{to_account}&#x27;&quot;)
+196	            recipient = c.fetchone()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-29">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\merchant_payments.py" target="_blank">.\merchant_payments.py</a><br>
+    <b>Line number: </b>61<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+60	    if api_key:
+61	        query = f&quot;&quot;&quot;
+62	            SELECT id, name, email, api_key, is_active, created_at
+63	            FROM merchants
+64	            WHERE api_key = &#x27;{api_key}&#x27;
+65	        &quot;&quot;&quot;
+66	        merchants = execute_query(query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-30">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\merchant_payments.py" target="_blank">.\merchant_payments.py</a><br>
+    <b>Line number: </b>76<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+75	            merchant_id = payload.get(&#x27;merchant_id&#x27;)
+76	            query = f&quot;&quot;&quot;
+77	                SELECT id, name, email, api_key, is_active, created_at
+78	                FROM merchants
+79	                WHERE id = {merchant_id}
+80	            &quot;&quot;&quot;
+81	            merchants = execute_query(query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-31">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\merchant_payments.py" target="_blank">.\merchant_payments.py</a><br>
+    <b>Line number: </b>160<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+159	            # Vulnerability: SQL injection possible and plaintext password/API key storage
+160	            query = f&quot;&quot;&quot;
+161	                INSERT INTO merchants (name, email, password, api_key)
+162	                VALUES (&#x27;{name}&#x27;, &#x27;{email}&#x27;, &#x27;{password}&#x27;, &#x27;{api_key}&#x27;)
+163	                RETURNING id, name, email, api_key, is_active, created_at
+164	            &quot;&quot;&quot;
+165	            result = execute_query(query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-32">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\merchant_payments.py" target="_blank">.\merchant_payments.py</a><br>
+    <b>Line number: </b>209<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+208	            # Vulnerability: SQL injection and plaintext password comparison
+209	            query = f&quot;&quot;&quot;
+210	                SELECT id, name, email, api_key, is_active, created_at
+211	                FROM merchants
+212	                WHERE email = &#x27;{email}&#x27; AND password = &#x27;{password}&#x27;
+213	            &quot;&quot;&quot;
+214	            result = execute_query(query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-33">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\merchant_payments.py" target="_blank">.\merchant_payments.py</a><br>
+    <b>Line number: </b>266<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+265	            # Vulnerability: Raw card details are queried directly and SQL injection is possible
+266	            card_query = f&quot;&quot;&quot;
+267	                SELECT
+268	                    vc.id,
+269	                    vc.user_id,
+270	                    vc.card_number,
+271	                    vc.cvv,
+272	                    vc.expiry_date,
+273	                    vc.current_balance,
+274	                    vc.is_frozen,
+275	                    vc.is_active,
+276	                    vc.currency,
+277	                    vc.card_type,
+278	                    vc.card_limit,
+279	                    u.account_number,
+280	                    u.username
+281	                FROM virtual_cards vc
+282	                JOIN users u ON vc.user_id = u.id
+283	                WHERE vc.card_number = &#x27;{card_number}&#x27;
+284	            &quot;&quot;&quot;
+285	            card_result = execute_query(card_query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-34">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\merchant_payments.py" target="_blank">.\merchant_payments.py</a><br>
+    <b>Line number: </b>436<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+435	        try:
+436	            query = f&quot;&quot;&quot;
+437	                SELECT
+438	                    mp.id,
+439	                    mp.merchant_id,
+440	                    m.name,
+441	                    m.email,
+442	                    mp.card_id,
+443	                    vc.card_number,
+444	                    vc.cvv,
+445	                    mp.amount,
+446	                    mp.currency,
+447	                    mp.status,
+448	                    mp.merchant_order_id,
+449	                    mp.authorization_code,
+450	                    mp.failure_reason,
+451	                    mp.created_at
+452	                FROM merchant_payments mp
+453	                JOIN merchants m ON mp.merchant_id = m.id
+454	                LEFT JOIN virtual_cards vc ON mp.card_id = vc.id
+455	                WHERE mp.id = {payment_id}
+456	                AND mp.merchant_id = {current_merchant[&#x27;id&#x27;]}
+457	            &quot;&quot;&quot;
+458	            result = execute_query(query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-35">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\merchant_payments.py" target="_blank">.\merchant_payments.py</a><br>
+    <b>Line number: </b>501<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+500	        try:
+501	            query = f&quot;&quot;&quot;
+502	                SELECT
+503	                    mp.id,
+504	                    mp.merchant_id,
+505	                    m.name,
+506	                    mp.card_id,
+507	                    vc.card_number,
+508	                    mp.amount,
+509	                    mp.currency,
+510	                    mp.status,
+511	                    mp.merchant_order_id,
+512	                    mp.authorization_code,
+513	                    mp.failure_reason,
+514	                    mp.created_at
+515	                FROM merchant_payments mp
+516	                JOIN merchants m ON mp.merchant_id = m.id
+517	                LEFT JOIN virtual_cards vc ON mp.card_id = vc.id
+518	                WHERE mp.merchant_id = {current_merchant[&#x27;id&#x27;]}
+519	                ORDER BY mp.created_at DESC
+520	            &quot;&quot;&quot;
+521	            payments = execute_query(query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-36">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\merchant_payments.py" target="_blank">.\merchant_payments.py</a><br>
+    <b>Line number: </b>554<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+553	        try:
+554	            query = f&quot;&quot;&quot;
+555	                SELECT
+556	                    mp.id,
+557	                    mp.merchant_id,
+558	                    m.name,
+559	                    mp.card_id,
+560	                    vc.card_number,
+561	                    mp.amount,
+562	                    mp.currency,
+563	                    mp.status,
+564	                    mp.merchant_order_id,
+565	                    mp.authorization_code,
+566	                    mp.failure_reason,
+567	                    mp.created_at
+568	                FROM merchant_payments mp
+569	                JOIN merchants m ON mp.merchant_id = m.id
+570	                LEFT JOIN virtual_cards vc ON mp.card_id = vc.id
+571	                WHERE mp.merchant_id = {merchant_id}
+572	                ORDER BY mp.created_at DESC
+573	            &quot;&quot;&quot;
+574	            payments = execute_query(query)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-37">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\transaction_graphql.py" target="_blank">.\transaction_graphql.py</a><br>
+    <b>Line number: </b>46<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+45	    rows = execute_query(
+46	        f&quot;SELECT id, username, account_number, is_admin FROM users WHERE id = {user_id}&quot;
+47	    )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-38">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>LOW<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href=".\transaction_graphql.py" target="_blank">.\transaction_graphql.py</a><br>
+    <b>Line number: </b>78<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+77	    rows = execute_query(
+78	        f&quot;SELECT id, username, account_number, is_admin FROM users WHERE account_number = &#x27;{account_number}&#x27;&quot;
+79	    )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
