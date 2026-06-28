@@ -698,6 +698,14 @@ def upload_profile_picture_url(current_user):
 
         if not image_url:
             return jsonify({'status': 'error', 'message': 'image_url is required'}), 400
+        
+        p = urlparse(data.get('image_url'))
+        if p.scheme != 'https' or not p.hostname:
+            return jsonify({'status': 'error', 'message': 'image_url is an invalid url'}), 400
+        
+        ip = ip_address(gethostbyname(p.hostname))
+        if ip.is_private or ip.is_loopback:
+            return jsonify({'status': 'error', 'message': 'image_url is an invalid url'}), 400
 
         # Vulnerabilities:
         # - No URL scheme/host allowlist (SSRF)
