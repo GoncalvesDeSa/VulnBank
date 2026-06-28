@@ -3,14 +3,15 @@ import jwt
 import datetime
 import sqlite3  
 from functools import wraps
+import os
 
 # Vulnerable JWT implementation with common security issues
 
 # Weak secret key (CWE-326)
-JWT_SECRET = "secret123"
+JWT_SECRET = os.environ['JWT_SECRET']
 
 # Vulnerable algorithm selection - allows 'none' algorithm
-ALGORITHMS = ['HS256', 'none']
+ALGORITHMS = ['HS256'] #remover o 'none'
 
 def generate_token(user_id, username, is_admin=False):
     """
