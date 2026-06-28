@@ -117,8 +117,10 @@ def init_auth_routes(app):
         # Vulnerability: SQL Injection still possible here
         conn = sqlite3.connect('bank.db')
         c = conn.cursor()
-        query = f"SELECT * FROM users WHERE username='{auth.get('username')}' AND password='{auth.get('password')}'"
-        c.execute(query)
+        #query = f"SELECT * FROM users WHERE username='{auth.get('username')}' AND password='{auth.get('password')}'"
+        query = "SELECT * FROM users WHERE username = ? AND password = ?"
+        #c.execute(query)
+        c.execute(query, (auth.get('username'), auth.get('password')))
         user = c.fetchone()
         conn.close()
         
