@@ -1,0 +1,1012 @@
+{
+ "reportCreationDate": "2026-06-23T14:57:48.748699157+01:00",
+ "reportType": "Improved Project Report",
+ "header": {
+  "tenantId": "238c9966-9f22-487f-90ba-1583330c10e5",
+  "timezone": "Europe/Lisbon",
+  "severityDistribution": [
+   {
+    "level": "Critical",
+    "value": 8
+   },
+   {
+    "level": "High",
+    "value": 67
+   },
+   {
+    "level": "Medium",
+    "value": 57
+   },
+   {
+    "level": "Low",
+    "value": 1
+   }
+  ]
+ },
+ "projectsOverview": {
+  "numberOfProjects": 1,
+  "projectsList": [
+   {
+    "projectName": "GoncalvesDeSa/VulnBank",
+    "projectId": "0190b054-cc84-45ee-b3d8-7f2bd7ad41bd",
+    "projectLink": "https://deu.ast.checkmarx.net/projects/0190b054-cc84-45ee-b3d8-7f2bd7ad41bd/overview",
+    "projectApplications": [
+     "Bank"
+    ],
+    "projectTags": [],
+    "severityDistribution": [
+     {
+      "level": "Critical",
+      "value": 8
+     },
+     {
+      "level": "High",
+      "value": 67
+     },
+     {
+      "level": "Medium",
+      "value": 57
+     },
+     {
+      "level": "Low",
+      "value": 1
+     }
+    ],
+    "projectBranchesOverview": [
+     {
+      "branchName": "main",
+      "BranchURL": "https://deu.ast.checkmarx.net/projects/0190b054-cc84-45ee-b3d8-7f2bd7ad41bd/overview?branch=main",
+      "severityDistribution": [
+       {
+        "level": "Critical",
+        "value": 8
+       },
+       {
+        "level": "High",
+        "value": 67
+       },
+       {
+        "level": "Medium",
+        "value": 57
+       },
+       {
+        "level": "Low",
+        "value": 1
+       }
+      ],
+      "oldestVulnerability": {
+       "oldestVulnerability": "Client_DOM_Stored_Code_Injection",
+       "oldestVulnerabilityScanner": "SAST",
+       "oldestVulnerabilityAge": 0
+      },
+      "lastScan": {
+       "lastScanDate": "2026-06-23T14:23:14.865+01:00",
+       "lastScanId": "a32bc261-7e99-447a-9483-59f671be9802",
+       "lastScanType": "Full",
+       "scanners": [
+        "SAST",
+        "SCD"
+       ],
+       "loc": 11108,
+       "sourceOrigin": "github",
+       "tags": [
+        ""
+       ],
+       "preset": "ASA Premium"
+      },
+      "policies": null
+     }
+    ]
+   }
+  ]
+ },
+ "bySeverity": {
+  "totalResults": 133,
+  "severitiesBreakdown": [
+   {
+    "level": "Critical",
+    "value": 8,
+    "percentage": 6.02,
+    "density": {
+     "value": 0.72
+    }
+   },
+   {
+    "level": "High",
+    "value": 67,
+    "percentage": 50.38,
+    "density": {
+     "value": 6.03
+    }
+   },
+   {
+    "level": "Medium",
+    "value": 57,
+    "percentage": 42.86,
+    "density": {
+     "value": 5.13
+    }
+   },
+   {
+    "level": "Low",
+    "value": 1,
+    "percentage": 0.75,
+    "density": {
+     "value": 0.09
+    }
+   }
+  ]
+ },
+ "resolvedBySeverity": {
+  "totalResults": 0,
+  "severityDistribution": [
+   {
+    "level": "Critical",
+    "value": 0,
+    "percentage": 0
+   },
+   {
+    "level": "High",
+    "value": 0,
+    "percentage": 0
+   },
+   {
+    "level": "Medium",
+    "value": 0,
+    "percentage": 0
+   },
+   {
+    "level": "Low",
+    "value": 0,
+    "percentage": 0
+   }
+  ]
+ },
+ "byState": {
+  "totalResults": 133,
+  "stateDistribution": [
+   {
+    "state": "To Verify",
+    "value": 133,
+    "percentage": 100,
+    "density": {
+     "value": 11.97
+    }
+   },
+   {
+    "state": "Confirmed",
+    "value": 0,
+    "percentage": 0,
+    "density": {
+     "value": 0
+    }
+   },
+   {
+    "state": "Urgent",
+    "value": 0,
+    "percentage": 0,
+    "density": {
+     "value": 0
+    }
+   }
+  ]
+ },
+ "byStatus": {
+  "totalResults": 133,
+  "newResultsOverview": {
+   "numberOfResults": 133,
+   "percentage": 100
+  },
+  "recurrentResultsOverview": {
+   "numberOfResults": 0,
+   "percentage": 0
+  }
+ },
+ "byScanner": {
+  "totalResults": 133,
+  "scannersDistribution": [
+   {
+    "scannerName": "SAST",
+    "numberOfResults": 125,
+    "percentage": 93.98
+   },
+   {
+    "scannerName": "IaC",
+    "numberOfResults": 0,
+    "percentage": 0
+   },
+   {
+    "scannerName": "SCA",
+    "numberOfResults": 0,
+    "percentage": 0
+   },
+   {
+    "scannerName": "CON",
+    "numberOfResults": 0,
+    "percentage": 0
+   },
+   {
+    "scannerName": "SCD",
+    "numberOfResults": 8,
+    "percentage": 6.02
+   },
+   {
+    "scannerName": "RPH",
+    "numberOfResults": 0,
+    "percentage": 0
+   }
+  ]
+ },
+ "languageOverview": [
+  {
+   "languageName": "python",
+   "totalResults": 96,
+   "severityBreakdown": [
+    {
+     "level": "Critical",
+     "value": 8
+    },
+    {
+     "level": "High",
+     "value": 34
+    },
+    {
+     "level": "Medium",
+     "value": 54
+    },
+    {
+     "level": "Low",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "languageName": "javascript",
+   "totalResults": 29,
+   "severityBreakdown": [
+    {
+     "level": "Critical",
+     "value": 0
+    },
+    {
+     "level": "High",
+     "value": 25
+    },
+    {
+     "level": "Medium",
+     "value": 3
+    },
+    {
+     "level": "Low",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "languageName": "Source#-#01ab7659-d25a-4a1c-9f98-dee9d0cf2e70",
+   "totalResults": 8,
+   "severityBreakdown": [
+    {
+     "level": "Critical",
+     "value": 0
+    },
+    {
+     "level": "High",
+     "value": 8
+    },
+    {
+     "level": "Medium",
+     "value": 0
+    },
+    {
+     "level": "Low",
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "resultsOverview": [
+  {
+   "name": "python",
+   "totalResults": 96,
+   "severityBreakdown": [
+    {
+     "level": "Critical",
+     "value": 8
+    },
+    {
+     "level": "High",
+     "value": 34
+    },
+    {
+     "level": "Medium",
+     "value": 54
+    },
+    {
+     "level": "Low",
+     "value": 0
+    }
+   ],
+   "engine": "SAST",
+   "type": "Language"
+  },
+  {
+   "name": "javascript",
+   "totalResults": 29,
+   "severityBreakdown": [
+    {
+     "level": "Critical",
+     "value": 0
+    },
+    {
+     "level": "High",
+     "value": 25
+    },
+    {
+     "level": "Medium",
+     "value": 3
+    },
+    {
+     "level": "Low",
+     "value": 1
+    }
+   ],
+   "engine": "SAST",
+   "type": "Language"
+  },
+  {
+   "name": "Source#-#01ab7659-d25a-4a1c-9f98-dee9d0cf2e70",
+   "totalResults": 8,
+   "severityBreakdown": [
+    {
+     "level": "Critical",
+     "value": 0
+    },
+    {
+     "level": "High",
+     "value": 8
+    },
+    {
+     "level": "Medium",
+     "value": 0
+    },
+    {
+     "level": "Low",
+     "value": 0
+    }
+   ],
+   "engine": "Secret Detection",
+   "type": "Other"
+  }
+ ],
+ "topTenVulnerableFiles": [
+  {
+   "fileName": "/auth.py",
+   "totalCount": 10,
+   "severityDistribution": [
+    {
+     "level": "Critical",
+     "value": 4
+    },
+    {
+     "level": "Medium",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "fileName": "/app.py",
+   "totalCount": 80,
+   "severityDistribution": [
+    {
+     "level": "Critical",
+     "value": 2
+    },
+    {
+     "level": "High",
+     "value": 34
+    },
+    {
+     "level": "Medium",
+     "value": 44
+    }
+   ]
+  },
+  {
+   "fileName": "/ai_agent_deepseek.py",
+   "totalCount": 2,
+   "severityDistribution": [
+    {
+     "level": "Critical",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "fileName": "/static/dashboard.js",
+   "totalCount": 13,
+   "severityDistribution": [
+    {
+     "level": "High",
+     "value": 12
+    },
+    {
+     "level": "Medium",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "fileName": "/templates/admin.html",
+   "totalCount": 5,
+   "severityDistribution": [
+    {
+     "level": "High",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "fileName": "/static/merchant.js",
+   "totalCount": 4,
+   "severityDistribution": [
+    {
+     "level": "High",
+     "value": 2
+    },
+    {
+     "level": "Medium",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "fileName": "/templates/blog.html",
+   "totalCount": 2,
+   "severityDistribution": [
+    {
+     "level": "High",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "fileName": "/templates/careers.html",
+   "totalCount": 2,
+   "severityDistribution": [
+    {
+     "level": "High",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "fileName": "/templates/dashboard.html",
+   "totalCount": 1,
+   "severityDistribution": [
+    {
+     "level": "High",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "fileName": "/templates/merchant_dashboard.html",
+   "totalCount": 1,
+   "severityDistribution": [
+    {
+     "level": "High",
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "topTenVulnerabilityType": {
+  "vulnerabilitiesList": [
+   {
+    "vulnerabilityType": "SQL_Injection",
+    "total": 4,
+    "scanner": "SAST",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 4
+     },
+     {
+      "level": "High",
+      "value": 0
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "vulnerabilityType": "Stored_XSS",
+    "total": 4,
+    "scanner": "SAST",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 4
+     },
+     {
+      "level": "High",
+      "value": 0
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "vulnerabilityType": "Reflected_XSS",
+    "total": 32,
+    "scanner": "SAST",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 32
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "vulnerabilityType": "Client_DOM_Stored_XSS",
+    "total": 18,
+    "scanner": "SAST",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 18
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "vulnerabilityType": "Generic-Api-Key",
+    "total": 8,
+    "scanner": "SCD",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 8
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "vulnerabilityType": "Client_DOM_XSS",
+    "total": 4,
+    "scanner": "SAST",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 4
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "vulnerabilityType": "Client_DOM_Stored_Code_Injection",
+    "total": 3,
+    "scanner": "SAST",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 3
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "vulnerabilityType": "Debug_Enabled",
+    "total": 1,
+    "scanner": "SAST",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 1
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "vulnerabilityType": "SSRF",
+    "total": 1,
+    "scanner": "SAST",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 1
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "vulnerabilityType": "CSRF",
+    "total": 29,
+    "scanner": "SAST",
+    "vulnerabilitySeverities": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 0
+     },
+     {
+      "level": "Medium",
+      "value": 29
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   }
+  ]
+ },
+ "topTenOldestVulnerabilities": [
+  {
+   "vulnerabilityType": "SQL_Injection",
+   "age": 0,
+   "level": "Critical",
+   "scanner": "SAST"
+  },
+  {
+   "vulnerabilityType": "Stored_XSS",
+   "age": 0,
+   "level": "Critical",
+   "scanner": "SAST"
+  },
+  {
+   "vulnerabilityType": "Client_DOM_Stored_Code_Injection",
+   "age": 0,
+   "level": "High",
+   "scanner": "SAST"
+  },
+  {
+   "vulnerabilityType": "Client_DOM_Stored_XSS",
+   "age": 0,
+   "level": "High",
+   "scanner": "SAST"
+  },
+  {
+   "vulnerabilityType": "Client_DOM_XSS",
+   "age": 0,
+   "level": "High",
+   "scanner": "SAST"
+  },
+  {
+   "vulnerabilityType": "Debug_Enabled",
+   "age": 0,
+   "level": "High",
+   "scanner": "SAST"
+  },
+  {
+   "vulnerabilityType": "Generic-Api-Key",
+   "age": 0,
+   "level": "High",
+   "scanner": "SCD"
+  },
+  {
+   "vulnerabilityType": "Reflected_XSS",
+   "age": 0,
+   "level": "High",
+   "scanner": "SAST"
+  },
+  {
+   "vulnerabilityType": "SSRF",
+   "age": 0,
+   "level": "High",
+   "scanner": "SAST"
+  },
+  {
+   "vulnerabilityType": "Client_HTML5_Store_Sensitive_data_In_Web_Storage",
+   "age": 0,
+   "level": "Medium",
+   "scanner": "SAST"
+  }
+ ],
+ "scannedFiles": [
+  {
+   "fileName": "/ai_agent_deepseek.py",
+   "vulnerabilityCount": 2
+  },
+  {
+   "fileName": "/app.py",
+   "vulnerabilityCount": 80
+  },
+  {
+   "fileName": "/auth.py",
+   "vulnerabilityCount": 10
+  },
+  {
+   "fileName": "/static/dashboard.js",
+   "vulnerabilityCount": 13
+  },
+  {
+   "fileName": "/static/merchant.js",
+   "vulnerabilityCount": 4
+  },
+  {
+   "fileName": "/templates/admin.html",
+   "vulnerabilityCount": 5
+  },
+  {
+   "fileName": "/templates/blog.html",
+   "vulnerabilityCount": 2
+  },
+  {
+   "fileName": "/templates/careers.html",
+   "vulnerabilityCount": 2
+  },
+  {
+   "fileName": "/templates/dashboard.html",
+   "vulnerabilityCount": 1
+  },
+  {
+   "fileName": "/templates/index.html",
+   "vulnerabilityCount": 1
+  },
+  {
+   "fileName": "/templates/merchant_dashboard.html",
+   "vulnerabilityCount": 1
+  },
+  {
+   "fileName": "/tests/test_merchant_payments.py",
+   "vulnerabilityCount": 4
+  }
+ ],
+ "resultsDistributionByStatus": {
+  "statusDistribution": [
+   {
+    "label": "New",
+    "total": 133,
+    "severityBreakdown": [
+     {
+      "level": "Critical",
+      "value": 8
+     },
+     {
+      "level": "High",
+      "value": 67
+     },
+     {
+      "level": "Medium",
+      "value": 57
+     },
+     {
+      "level": "Low",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "label": "Recurrent",
+    "total": 0,
+    "severityBreakdown": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 0
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "label": "Total",
+    "total": 133,
+    "severityBreakdown": [
+     {
+      "level": "Critical",
+      "value": 8
+     },
+     {
+      "level": "High",
+      "value": 67
+     },
+     {
+      "level": "Medium",
+      "value": 57
+     },
+     {
+      "level": "Low",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ "resultsDistributionByState": {
+  "statesDistribution": [
+   {
+    "label": "To Verify",
+    "total": 133,
+    "severityBreakdown": [
+     {
+      "level": "Critical",
+      "value": 8
+     },
+     {
+      "level": "High",
+      "value": 67
+     },
+     {
+      "level": "Medium",
+      "value": 57
+     },
+     {
+      "level": "Low",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "label": "Confirmed",
+    "total": 0,
+    "severityBreakdown": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 0
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "label": "Urgent",
+    "total": 0,
+    "severityBreakdown": [
+     {
+      "level": "Critical",
+      "value": 0
+     },
+     {
+      "level": "High",
+      "value": 0
+     },
+     {
+      "level": "Medium",
+      "value": 0
+     },
+     {
+      "level": "Low",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "label": "Total",
+    "total": 133,
+    "severityBreakdown": [
+     {
+      "level": "Critical",
+      "value": 8
+     },
+     {
+      "level": "High",
+      "value": 67
+     },
+     {
+      "level": "Medium",
+      "value": 57
+     },
+     {
+      "level": "Low",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ }
+}

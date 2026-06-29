@@ -736,7 +736,7 @@ def upload_profile_picture_url(current_user):
         return jsonify({
             'status': 'success',
             'message': 'Profile picture imported from URL',
-            'file_path': os.path.join('static/uploads', filename)
+            'file_path': html.escape(os.path.join('static/uploads', filename))
             #,
             # 'debug_info': {
             #     'fetched_url': image_url,
