@@ -34,8 +34,7 @@ difference. The workflow applied to every finding:
 flowchart LR
     A[SAST scan<br/>baseline] --> B[Identify finding]
     B --> C[Apply fix]
-    C --> D[Rebuild image<br/>docker compose]
-    D --> E[Re-scan<br/>confirm remediation]
+    C --> D[Re-scan<br/>confirm remediation]
 ```
  
 - **Primary SAST tool:** Checkmarx One (CxOne), *ASA Premium* preset.
