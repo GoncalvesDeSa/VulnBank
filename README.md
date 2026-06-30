@@ -54,7 +54,7 @@ The current `main` branch reflects the **post-remediation** state.
 To inspect the code **as it was before** any fix, check out the baseline tag:
  
 ```bash
-git checkout <tag-baseline>      # e.g. git checkout baseline-original
+git checkout <tag-baseline>      # e.g. git checkout baseline
 ```
  
 > This tag is what makes the before/after scan comparison reproducible:
