@@ -1,4 +1,4 @@
-# vuln-bank — Academic Copy (Secure Software Development / SAST)
+# vuln-bank — Academic Copy (Secure Software Development)
  
 > ⚠️ **Academic copy.** This is a **standalone clone** of
 > [`Commando-X/vuln-bank`](https://github.com/Commando-X/vuln-bank) (not a GitHub
@@ -16,8 +16,8 @@
  
 | Member                           | Assigned vulnerabilities |
 |----------------------------------|--------------------------|
-| `[30401](https://github.com/GoncalvesDeSa)` | SQL Injection (CWE-89), Reflected/Stored XSS (CWE-79), Debug Enabled (CWE-489) |
-| `<[32702](https://github.com/rguedes)>` | SSRF, TLS misconfiguration, JWT weaknesses |
+| [30401](https://github.com/GoncalvesDeSa) | SQL Injection, Reflected/Stored XSS, Debug Enabled |
+| [32702](https://github.com/rguedes) | SSRF, TLS misconfiguration, JWT weaknesses |
  
 **Course:** Desenvolvimento de Software Seguro
 **Assignment:** — *Análise e Remediação de Código através de SAST*
